@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PTANA Metro ATL — Website Content & Completion Tracker</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome for professional icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -17,49 +14,24 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            DEFAULT: '#1E3A8A',
-                            dark: '#172554',
-                            light: '#3B82F6'
-                        },
-                        amber: {
-                            DEFAULT: '#D97706',
-                            light: '#FBBF24',
-                            dark: '#B45309'
-                        },
+                        navy: { DEFAULT: '#1E3A8A', dark: '#172554', light: '#3B82F6' },
+                        amber: { DEFAULT: '#D97706', light: '#FBBF24', dark: '#B45309' },
                         slateBg: '#F8FAFC'
                     },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    }
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
                 }
             }
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F8FAFC;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 3px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            display: -webkit-box; -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical; overflow: hidden;
         }
     </style>
 </head>
@@ -79,6 +51,9 @@
                     </div>
                 </div>
                 <div class="flex items-center space-x-3 self-start md:self-auto">
+                    <span id="conn-status" class="text-[11px] px-2.5 py-1 rounded-lg bg-blue-800 text-blue-100 border border-blue-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Connecting…
+                    </span>
                     <button onclick="resetData()" class="bg-navy-dark hover:bg-blue-900 text-xs text-slate-200 px-3 py-2 rounded-lg border border-blue-800 transition flex items-center gap-1.5 shadow-sm">
                         <i class="fa-solid fa-rotate-right"></i> Reset Progress
                     </button>
@@ -90,8 +65,19 @@
         </div>
     </header>
 
-    <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Error Banner (hidden unless API fails) -->
+        <div id="api-error-banner" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-2xl p-4 text-xs sm:text-sm flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+            <div>
+                <strong>Cannot reach the WordPress database.</strong>
+                <span id="api-error-detail"></span>
+                <div class="text-[11px] text-red-600 mt-1">
+                    Check: (1) Snippet is active in WordPress, (2) CORS origin matches your GitHub Pages URL, (3) X-PTANA-Key matches the PHP side.
+                </div>
+            </div>
+        </div>
 
         <!-- Summary Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -143,7 +129,7 @@
             </div>
         </div>
 
-        <!-- Controls Bar: Filters & Search -->
+        <!-- Controls Bar -->
         <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="flex flex-wrap gap-2" id="filter-tabs">
                 <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-navy text-white transition shadow-sm">All Pages (31)</button>
@@ -159,12 +145,10 @@
             </div>
         </div>
 
-        <!-- Task Grid / List Container -->
-        <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Dynamically populated -->
-        </div>
+        <!-- Task Grid -->
+        <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-        <!-- Notes / Action Items Section -->
+        <!-- Notes Section -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-2">
@@ -181,9 +165,9 @@
 
     </main>
 
-    <!-- Task Detail Modal -->
+    <!-- Modal -->
     <div id="task-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <span id="modal-task-number" class="bg-amber text-white text-xs font-bold px-2.5 py-1 rounded-lg">#1</span>
@@ -220,13 +204,12 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- Toast -->
     <div id="toast" class="fixed bottom-5 right-5 bg-navy text-white text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2">
         <i class="fa-solid fa-circle-check text-amber"></i>
         <span id="toast-message">Action successful</span>
     </div>
 
-    <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
         <div class="max-w-7xl mx-auto px-4">
             <p>PTANA Metro Atlanta Chapter &bull; Website Content & Completion Dashboard &bull; Designed for Travel Chapter Leadership & Administration</p>
@@ -235,37 +218,57 @@
 
     <script>
         // =========================================================================
-        // WORDPRESS REST API CONFIGURATION
+        // WORDPRESS REST API (cross-origin from GitHub Pages)
         // =========================================================================
-        const API_BASE = '/wp-json/ptana/v1';
-        const WP_NONCE = window.PTANA_NONCE || '';
+        const API_BASE = 'https://vmghgejo.db-access.elementor.cloud/wp-json/ptana/v1';
+        const PTANA_KEY = 'ptana-metro-atl-2027-secret'; // MUST match PHP $expected
 
         let tasks = [];
         let currentFilter = 'all';
         let searchQuery = '';
         let activeModalTaskId = null;
 
-        // Unified fetch helper
         async function apiFetch(path, options = {}) {
             const headers = Object.assign(
-                { 'Accept': 'application/json' },
+                { 'Accept': 'application/json', 'X-PTANA-Key': PTANA_KEY },
                 options.body ? { 'Content-Type': 'application/json' } : {},
-                WP_NONCE ? { 'X-WP-Nonce': WP_NONCE } : {},
                 options.headers || {}
             );
             const res = await fetch(API_BASE + path, Object.assign({
-                credentials: 'same-origin',
+                credentials: 'omit',   // cross-origin: don't send WP cookies
+                mode: 'cors',
                 headers
             }, options));
 
             if (!res.ok) {
                 const text = await res.text();
-                throw new Error(`${path} -> ${res.status} ${text.substring(0, 100)}`);
+                throw new Error(`${path} -> ${res.status}: ${text.substring(0, 160)}`);
             }
             return res.json();
         }
 
-        // Load tasks, stats, and notes directly from WordPress MySQL
+        function setConn(ok, msg) {
+            const el = document.getElementById('conn-status');
+            if (ok) {
+                el.className = 'text-[11px] px-2.5 py-1 rounded-lg bg-emerald-800 text-emerald-100 border border-emerald-600 flex items-center gap-1.5';
+                el.innerHTML = '<i class="fa-solid fa-database"></i> Live DB';
+            } else {
+                el.className = 'text-[11px] px-2.5 py-1 rounded-lg bg-red-800 text-red-100 border border-red-600 flex items-center gap-1.5';
+                el.innerHTML = '<i class="fa-solid fa-plug-circle-xmark"></i> Offline';
+            }
+            if (msg) el.title = msg;
+        }
+
+        function showErrorBanner(show, detail) {
+            const b = document.getElementById('api-error-banner');
+            if (show) {
+                b.classList.remove('hidden');
+                document.getElementById('api-error-detail').textContent = detail || '';
+            } else {
+                b.classList.add('hidden');
+            }
+        }
+
         async function loadData() {
             try {
                 const data = await apiFetch('/tasks');
@@ -280,13 +283,16 @@
                 document.getElementById('project-notes').value = data.notes || '';
                 updateStatsFromServer(data.stats);
                 renderTasks();
+                setConn(true);
+                showErrorBanner(false);
             } catch (err) {
                 console.error('Load error:', err);
+                setConn(false, err.message);
+                showErrorBanner(true, ' ' + err.message);
                 showToast('Error loading database data. Check login/API.');
             }
         }
 
-        // Reflect DB-calculated summary counts in the 5 top cards
         function updateStatsFromServer(stats) {
             if (!stats) return;
             document.getElementById('stat-total').textContent     = stats.total;
@@ -297,7 +303,6 @@
             document.getElementById('progress-bar').style.width   = stats.percent + '%';
         }
 
-        // Toggle Completed <-> Upcoming and save to MySQL
         async function toggleTaskStatus(id, event) {
             if (event) event.stopPropagation();
             const task = tasks.find(t => t.id === id);
@@ -306,7 +311,6 @@
             const newStatus = (task.status === 'Completed') ? 'Upcoming' : 'Completed';
             const oldStatus = task.status;
 
-            // Instant optimistic UI update
             task.status = newStatus;
             renderTasks();
 
@@ -330,11 +334,10 @@
                 console.error('Save error:', err);
                 task.status = oldStatus;
                 renderTasks();
-                showToast('Save failed — must be logged in as Admin/Editor.');
+                showToast('Save failed — check X-PTANA-Key / CORS.');
             }
         }
 
-        // Save main Project Notes to wp_ptana_meta
         async function saveNotes() {
             const notes = document.getElementById('project-notes').value;
             try {
@@ -345,11 +348,10 @@
                 showToast('Notes saved to database!');
             } catch (err) {
                 console.error('Notes save error:', err);
-                showToast('Could not save notes — check login.');
+                showToast('Could not save notes — check X-PTANA-Key / CORS.');
             }
         }
 
-        // Debounced save for per-task Administrator Notes
         let notesTimer = null;
         function updateTaskNotes(val) {
             if (activeModalTaskId === null) return;
@@ -370,7 +372,6 @@
             }, 800);
         }
 
-        // Reset statuses to seeded defaults in DB
         async function resetData() {
             if (!confirm('Reset all page statuses in the database to seeded defaults?')) return;
             try {
@@ -380,11 +381,10 @@
                 showToast('Database statuses reset to default.');
             } catch (err) {
                 console.error('Reset error:', err);
-                showToast('Reset failed — Admin login required.');
+                showToast('Reset failed — check X-PTANA-Key / CORS.');
             }
         }
 
-        // Export current DB snapshot to JSON file
         function exportData() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({
                 tasks,
@@ -397,16 +397,6 @@
             downloadAnchor.click();
             downloadAnchor.remove();
             showToast('Project data exported successfully!');
-        }
-
-        // Local fallback stats calculation (used only if offline)
-        function updateStats() {
-            const total = tasks.length;
-            const completed = tasks.filter(t => t.status === 'Completed').length;
-            const revision = tasks.filter(t => t.status === 'Needs Revision').length;
-            const upcoming = tasks.filter(t => t.status === 'Upcoming' || t.status === 'Pending').length;
-            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-            updateStatsFromServer({ total, completed, revision, upcoming, percent });
         }
 
         function setFilter(filter) {
@@ -431,9 +421,10 @@
             container.innerHTML = '';
 
             const filtered = tasks.filter(task => {
-                const matchesSearch = task.title.toLowerCase().includes(searchQuery) || task.desc.toLowerCase().includes(searchQuery) || task.id.toString().includes(searchQuery);
+                const matchesSearch = task.title.toLowerCase().includes(searchQuery)
+                    || task.desc.toLowerCase().includes(searchQuery)
+                    || task.id.toString().includes(searchQuery);
                 if (!matchesSearch) return false;
-
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'Completed') return task.status === 'Completed';
                 if (currentFilter === 'Needs Revision') return task.status === 'Needs Revision';
@@ -452,10 +443,7 @@
             }
 
             filtered.forEach(task => {
-                let badgeClass = '';
-                let badgeText = task.status;
-                let badgeIcon = '';
-
+                let badgeClass = '', badgeIcon = '';
                 if(task.status === 'Completed') {
                     badgeClass = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
                     badgeIcon = 'fa-circle-check';
@@ -468,7 +456,6 @@
                 }
 
                 const isChecked = task.status === 'Completed';
-
                 const card = document.createElement('div');
                 card.className = "bg-white p-5 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition flex flex-col justify-between cursor-pointer group";
                 card.onclick = () => openModal(task.id);
@@ -479,7 +466,7 @@
                             <div class="flex items-center space-x-2.5">
                                 <span class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-lg">#${task.id}</span>
                                 <span class="text-xs font-semibold px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 ${badgeClass}">
-                                    <i class="fa-solid ${badgeIcon}"></i> ${badgeText}
+                                    <i class="fa-solid ${badgeIcon}"></i> ${task.status}
                                 </span>
                             </div>
                             <button onclick="toggleTaskStatus(${task.id}, event)" class="w-6 h-6 rounded-lg border-2 ${isChecked ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white hover:border-navy'} flex items-center justify-center transition" title="Toggle Completion">
@@ -564,7 +551,6 @@
             }, 3000);
         }
 
-        // Initialize and auto-sync every 15 seconds for cross-tab realtime consistency
         window.onload = function() {
             loadData();
             setInterval(() => {
