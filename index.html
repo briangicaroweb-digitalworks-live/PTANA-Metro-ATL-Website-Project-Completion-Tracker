@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PTANA Metro ATL Website Completion Project Tracker</title>
+    <title>PTANA Metro ATL — Website Content & Completion Tracker</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for professional icons -->
@@ -55,6 +55,12 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
     </style>
 </head>
 <body class="h-full flex flex-col text-slate-800">
@@ -69,7 +75,7 @@
                     </div>
                     <div>
                         <span class="text-amber-light text-xs font-semibold tracking-wider uppercase">PTANA Metro Atlanta Chapter</span>
-                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Website Completion Project Tracker</h1>
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Website Content & Completion Tracker</h1>
                     </div>
                 </div>
                 <div class="flex items-center space-x-3 self-start md:self-auto">
@@ -89,17 +95,15 @@
 
         <!-- Summary Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <!-- Total Tasks -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Tasks</p>
-                    <h3 id="stat-total" class="text-2xl font-bold text-navy mt-1">30</h3>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pages</p>
+                    <h3 id="stat-total" class="text-2xl font-bold text-navy mt-1">31</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-blue-50 text-navy flex items-center justify-center font-bold">
                     <i class="fa-solid fa-list-check"></i>
                 </div>
             </div>
-            <!-- Completed -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Completed</p>
@@ -109,7 +113,6 @@
                     <i class="fa-solid fa-circle-check"></i>
                 </div>
             </div>
-            <!-- Needs Revision / In Progress -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Needs Revision</p>
@@ -119,7 +122,6 @@
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
             </div>
-            <!-- Upcoming / Not Started -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Upcoming / Pending</p>
@@ -129,7 +131,6 @@
                     <i class="fa-solid fa-hourglass-start"></i>
                 </div>
             </div>
-            <!-- Overall Progress Bar Card -->
             <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 sm:col-span-2 lg:col-span-1 flex flex-col justify-between">
                 <div class="flex justify-between items-center mb-1">
                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completion</span>
@@ -144,25 +145,23 @@
 
         <!-- Controls Bar: Filters & Search -->
         <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <!-- Filter Tabs -->
             <div class="flex flex-wrap gap-2" id="filter-tabs">
-                <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-navy text-white transition shadow-sm">All Tasks (30)</button>
+                <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-navy text-white transition shadow-sm">All Pages (31)</button>
                 <button onclick="setFilter('Completed')" data-filter="Completed" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Completed</button>
                 <button onclick="setFilter('Needs Revision')" data-filter="Needs Revision" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Needs Revision</button>
                 <button onclick="setFilter('Upcoming')" data-filter="Upcoming" class="filter-btn px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Upcoming / Pending</button>
             </div>
-            <!-- Search Input -->
             <div class="relative w-full md:w-72">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                     <i class="fa-solid fa-magnifying-glass text-xs"></i>
                 </span>
-                <input type="text" id="search-input" oninput="handleSearch(event)" placeholder="Search tasks or requirements..." class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent bg-slate-50">
+                <input type="text" id="search-input" oninput="handleSearch(event)" placeholder="Search pages, descriptions..." class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy focus:border-transparent bg-slate-50">
             </div>
         </div>
 
         <!-- Task Grid / List Container -->
         <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Dynamically populated tasks -->
+            <!-- Dynamically populated -->
         </div>
 
         <!-- Notes / Action Items Section -->
@@ -185,36 +184,33 @@
     <!-- Task Detail Modal -->
     <div id="task-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
-            <!-- Modal Header -->
             <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center space-x-3">
                     <span id="modal-task-number" class="bg-amber text-white text-xs font-bold px-2.5 py-1 rounded-lg">#1</span>
-                    <h3 id="modal-task-title" class="text-lg font-bold">Task Title</h3>
+                    <h3 id="modal-task-title" class="text-lg font-bold">Page Title</h3>
                 </div>
                 <button onclick="closeModal()" class="text-slate-300 hover:text-white p-2 rounded-lg transition">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <!-- Modal Body -->
             <div class="p-6 overflow-y-auto custom-scrollbar space-y-5 flex-1">
                 <div>
                     <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Current Status</span>
                     <div id="modal-task-status-badge" class="mt-1 inline-block"></div>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Description & Requirements</h4>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Page Content & Requirements</h4>
                     <p id="modal-task-desc" class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200"></p>
                 </div>
                 <div>
-                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Detailed Checklist / Sub-Items</h4>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Key Sections / Layout Notes</h4>
                     <ul id="modal-task-subitems" class="space-y-2 text-sm text-slate-700"></ul>
                 </div>
                 <div>
                     <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Administrator Notes</h4>
-                    <textarea id="modal-task-notes" oninput="updateTaskNotes(this.value)" rows="3" class="w-full p-3 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy bg-slate-50" placeholder="Add specific notes for this task..."></textarea>
+                    <textarea id="modal-task-notes" oninput="updateTaskNotes(this.value)" rows="3" class="w-full p-3 text-xs sm:text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy bg-slate-50" placeholder="Add specific notes for this page..."></textarea>
                 </div>
             </div>
-            <!-- Modal Footer -->
             <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
                 <button id="modal-toggle-btn" onclick="toggleTaskFromModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white transition flex items-center gap-2">
                     <i class="fa-solid fa-check"></i> <span>Mark as Completed</span>
@@ -233,412 +229,475 @@
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-auto">
         <div class="max-w-7xl mx-auto px-4">
-            <p>PTANA Metro Atlanta Chapter &bull; Website Completion Project Dashboard &bull; Designed for Travel Chapter Leadership & Administration</p>
+            <p>PTANA Metro Atlanta Chapter &bull; Website Content & Completion Dashboard &bull; Designed for Travel Chapter Leadership & Administration</p>
         </div>
     </footer>
 
-    <!-- JavaScript Application Logic -->
     <script>
-        // Full Tasks Dataset including QR Scan Portal and Footer Quick Links update
+        // Revised dataset based on the provided content document (31 pages)
         const initialTasks = [
             {
                 id: 1,
-                title: "Review and Complete Existing WordPress Website",
+                title: "Home",
                 category: "Completed",
                 status: "Completed",
-                desc: "Review the existing WordPress website and identify complete pages, content gaps, broken links, missing images, placeholder text, duplicate pages, menu issues, mobile display problems, outdated plugins, and form issues.",
+                desc: "Every Journey Has a Story. Your Next Chapter Starts Here. Welcome to PTANA Metro ATL - a professional community where travel advisors and industry partners connect, share knowledge, and create opportunities for growth.",
                 subitems: [
-                    "Audit completed and successfully published",
-                    "Identify incomplete pages, broken links, and missing images",
-                    "Check mobile display and navigation menu structure",
-                    "Review forms and plugins for security and performance"
+                    "Full-width hero with strong intro statement and CTAs",
+                    "Introduction: passion for travel, community, independence",
+                    "Four value cards: CONNECT, GROW, LEARN, LEAD",
+                    "Independent governance section",
+                    "Featured Event — Travel Stories Expo 2027 (September 16, 2027, Atlanta)",
+                    "Upcoming events, membership CTA",
+                    "Layout: Full-width hero → introduction → four value cards → independent-governance → featured Expo → upcoming events → membership CTA"
                 ],
-                notes: "Initial audit successfully completed and published."
+                notes: "Home page content and layout completed."
             },
             {
                 id: 2,
-                title: "Website Design and Branding",
+                title: "Our Chapter",
                 category: "Completed",
                 status: "Completed",
-                desc: "Ensure professional travel-industry appearance reflecting PTANA Metro ATL with consistent logo, brand colors, fonts, headings, buttons, image styles, and page layouts.",
+                desc: "Our Chapter. Our Leadership. Our Future. PTANA Metro ATL is a community of travel professionals who believe that strong relationships, shared knowledge, and local leadership can create meaningful opportunities.",
                 subitems: [
-                    "Professional, modern, welcoming, travel-focused aesthetic",
-                    "Consistent use of PTANA / Metro ATL logo and brand colors",
-                    "Clean layouts without clutter on homepage and key pages"
+                    "Atlanta hero → chapter introduction → independent governance",
+                    "Why We Exist: independence vs. professional community",
+                    "What We Believe: five core values (relationships, education, collaboration, leadership, contribution)",
+                    "Community photo → join invitation",
+                    "CTA: DISCOVER OUR COMMUNITY"
                 ],
-                notes: "Design finalized and aligned with chapter branding."
+                notes: "Our Chapter page published with all value sections."
             },
             {
                 id: 3,
-                title: "Homepage",
+                title: "Mission & Vision",
                 category: "Completed",
                 status: "Completed",
-                desc: "Communicate who we are and why travel professionals should get involved with clear CTAs, About preview, Membership benefits, Upcoming events, News, Sponsors, Email signup, and Social links.",
+                desc: "Purpose Gives Us Direction. People Give Us Momentum. Our Mission: To connect, educate, support, and empower travel advisors and industry partners through meaningful professional relationships, business education, collaboration, leadership development, and opportunities throughout Metro Atlanta.",
                 subitems: [
-                    "Hero Section with strong intro statement and CTAs (Join Us, Upcoming Events, Learn More)",
-                    "About PTANA Metro ATL chapter overview & mission",
-                    "Membership benefits with prominent join button",
-                    "Upcoming Events display with registration",
-                    "Chapter News / Announcements area",
-                    "Suppliers / Partners / Sponsors recognition",
-                    "Email subscriber signup & Social media integration"
+                    "Mission/vision panels",
+                    "Four value cards: Connection, Education, Accountability, Service",
+                    "Chapter motto: Together, We Build. We Grow. We Succeed.",
+                    "CTA: HELP US FULFILL OUR MISSION",
+                    "Note: Proposed public-facing statements pending formal chapter approval"
                 ],
-                notes: "Published with all mandatory hero and section elements."
+                notes: "Mission & Vision content finalized."
             },
             {
                 id: 4,
-                title: "About Us Page",
+                title: "Leadership",
                 category: "Completed",
                 status: "Completed",
-                desc: "Explain who PTANA Metro ATL is, mission, purpose, audience served, value of participation, and connection to the travel professional community.",
+                desc: "Leadership Is Service. Every Role Helps Build Our Story. PTANA Metro ATL is guided by its own chapter leadership. Each officer contributes expertise, time, and service to support our members and the chapter's mission.",
                 subitems: [
-                    "Clear mission and chapter purpose statement",
-                    "Target audience and travel community connection",
-                    "Encourage travel agents to become involved"
+                    "Leadership hero → President spotlight → 13 officer cards → service philosophy → volunteer CTA",
+                    "Officer positions: President, Vice-President, Treasurer, Financial Secretary, Membership, Secretary, Parliamentarian, Programs, Outreach/Ways & Means, Education/FAMs, Trade Show, Historian, Publicity",
+                    "Each card: photo, position, responsibility summary, name/bio/'Why I Serve' placeholder",
+                    "Use actual officer portraits, not stock",
+                    "CTA: EXPLORE WAYS TO SERVE"
                 ],
-                notes: "Published successfully."
+                notes: "Leadership page structure and officer cards completed."
             },
             {
                 id: 5,
-                title: "Leadership Page",
+                title: "Committees",
                 category: "Completed",
                 status: "Completed",
-                desc: "Feature current chapter officers and board members with professional photo, name, title, company/agency, short bio, and contact info.",
+                desc: "There's a Place for Your Talents. Every member brings something valuable to our community: experience, ideas, creativity, relationships, or a willingness to help.",
                 subitems: [
-                    "Professional photo and title for each officer",
-                    "Company/agency affiliation and short bio",
-                    "Easy for administrator to update as leadership changes"
+                    "Hero → seven function cards → expectations → volunteer form",
+                    "Committees: Membership, Programs, Outreach/Ways & Means, Education/FAMs, Trade Show, Historian, Publicity",
+                    "Why Volunteer? section: relationships, leadership skills, contribution",
+                    "CTA: SUBMIT YOUR VOLUNTEER INTEREST"
                 ],
-                notes: "Published and ready for annual updates."
+                notes: "Committees page completed with volunteer form placeholder."
             },
             {
                 id: 6,
-                title: "Membership Page",
+                title: "Chapter History",
                 category: "Completed",
                 status: "Completed",
-                desc: "Explain membership eligibility, benefits (networking, supplier relationships, education, training, meetings), how to join, secure online payment, and confirmation notifications.",
+                desc: "We're Writing Our History Together. Every organization has a beginning. Every meaningful milestone begins with people willing to contribute their time and energy.",
                 subitems: [
-                    "Who can join & membership categories",
-                    "Detailed membership benefits list",
-                    "Clear joining instructions and secure online payment",
-                    "Applicant confirmation and administrator notification"
+                    "Story hero → milestone timeline → photo archive → story submission",
+                    "Milestones: Our Foundation, Building Our Community, Creating Opportunities, Travel Stories Expo 2027, The Next Chapter",
+                    "Preserving the People Behind the Milestones",
+                    "CTA: SHARE A CHAPTER MEMORY",
+                    "Insert verified founding dates and historical milestones from chapter records"
                 ],
-                notes: "Critical membership hub active."
+                notes: "Chapter History page completed; timeline structure in place."
             },
             {
                 id: 7,
-                title: "QR Scan Portal Member Access",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Seamless digital entry points for your WordPress site. Scan the QR codes below to access registration or login directly to the membership portal.",
+                title: "Our PTANA Affiliation",
+                category: "Completed",
+                status: "Completed",
+                desc: "Connected by Affiliation. Guided by Our Own Leadership. PTANA Metro ATL is an independently governed member chapter affiliated with the Professional Travel Agents of North America.",
                 subitems: [
-                    "New Member Registration (https://yourwebsite.com/register) - Point phone camera to open quick onboarding and registration form.",
-                    "Member Portal Login (https://yourwebsite.com/membership-portal) - Scan to log in directly to active membership account and dashboard."
+                    "Simple hero → two-column affiliation/governance explanation → chapter leadership link → National PTANA link",
+                    "What Our Independent Governance Means",
+                    "Why Maintain the Affiliation?",
+                    "Our Guiding Principle: We welcome collaboration. We value professional relationships. We maintain our responsibility for local decisions.",
+                    "CTA: LEARN MORE ABOUT OUR CHAPTER"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Affiliation page completed; final language should be checked against governing documents."
             },
             {
                 id: 8,
-                title: "Update Footer Quick Links",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Here is a well-structured, multi-column layout optimized for your footer to help members and visitors easily navigate essential pages.",
+                title: "President's Message",
+                category: "Completed",
+                status: "Completed",
+                desc: "A Personal Invitation to Help Build Our Future. Dear Fellow Travel Professional, Every meaningful organization begins with people who believe they can accomplish more together.",
                 subitems: [
-                    "Column 1: Explore (Home, About Us, Supplier & Partner, News & Updates, Photo Gallery)",
-                    "Column 2: Member Hub (Join PTANA, My Account / Login, Events & Tickets, Resources)",
-                    "Column 3: Support & Legal (Contact Us, Privacy Policy, Terms & Conditions, Code of Conduct, FAQs)"
+                    "President's professional portrait → elegant letter format → signature → membership CTA",
+                    "Letter content: belief behind PTANA Metro ATL, independent governance, invitation",
+                    "Signature: Carol Hriczov, President, PTANA Metro ATL Chapter",
+                    "CTA: BECOME PART OF OUR STORY",
+                    "Use the President's approved photograph and signature"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "President's Message page published with letter format."
             },
             {
                 id: 9,
-                title: "Events and Calendar",
-                category: "Needs Revision",
-                status: "Needs Revision",
-                desc: "Easy-to-maintain Events section where admins can add events without technical assistance, supporting dates, times, locations, maps, virtual links, descriptions, fees, sponsors, and past event archiving.",
+                title: "Membership",
+                category: "Completed",
+                status: "Completed",
+                desc: "Your Business Is Independent. Your Professional Community Is Here. You don't have to build your travel business alone. PTANA Metro ATL provides opportunities to connect with people who understand the challenges, responsibilities, and rewards of working in the travel industry.",
                 subitems: [
-                    "Upcoming events page & calendar view",
-                    "Support for event title, date, time, location, map link, virtual info",
-                    "Registration link, deadline, cost, sponsor details, max attendance",
-                    "Automatic archiving of past events"
+                    "Community hero → benefits → membership categories → member stories → join CTA",
+                    "What Membership Can Mean for You: Belong, Connect, Develop, Contribute",
+                    "Built for Different Professional Journeys",
+                    "Use real networking photographs",
+                    "CTA: EXPLORE MEMBERSHIP OPTIONS"
                 ],
-                notes: "Initial version completed and published temporarily — pending review and revisions."
+                notes: "Membership page content completed."
             },
             {
                 id: 10,
-                title: "Event Registration",
-                category: "Needs Revision",
-                status: "Needs Revision",
-                desc: "Capture attendee details (name, agency, email, phone, status, attendees, custom questions), provide confirmation, notify admins, export attendee lists, and implement secure payment if required.",
+                title: "Why Join?",
+                category: "Completed",
+                status: "Completed",
+                desc: "What Could One Connection Change? Perhaps you're trying to grow your business, learn a new system, find reliable suppliers, or meet professionals who understand what you do.",
                 subitems: [
-                    "Registration form capturing essential contact and agency info",
-                    "Attendee confirmation & admin notification",
-                    "Easy view/export of attendee lists",
-                    "Secure payment solution implementation"
+                    "Emotional hero → five reasons → member experience/testimonial → membership CTA",
+                    "Five Reasons: Find Your Community, Learn from Experience, Build Industry Relationships, Develop as a Professional, Help Shape the Chapter",
+                    "Imagine Your Next Chapter section",
+                    "CTA: START YOUR NEXT CHAPTER",
+                    "Add only genuine, permission-based testimonials"
                 ],
-                notes: "Initial version completed and published temporarily — pending review and revisions."
+                notes: "Why Join page completed."
             },
             {
                 id: 11,
-                title: "Member Resources",
+                title: "Membership Benefits",
                 category: "Completed",
                 status: "Completed",
-                desc: "Repository for chapter documents, educational materials, supplier info, meeting presentations, training, forms, and links with easy addition and optional member login protection.",
+                desc: "Membership That Supports Your Professional Journey. Your time is valuable. Your business goals matter. PTANA Metro ATL focuses on opportunities that help members connect, learn, participate, and develop professionally.",
                 subitems: [
-                    "Chapter documents and educational materials",
-                    "Supplier info and meeting presentations",
-                    "Password-protected / member login solution recommendation"
+                    "Hero → eight benefit cards → approved member testimonial → membership CTA",
+                    "Benefits: Networking, Education, Supplier Connections, Professional Development, Leadership, Chapter Events, Mentorship, Member Resources",
+                    "The Value of Participation section",
+                    "CTA: BECOME A MEMBER",
+                    "Label developing programs appropriately"
                 ],
-                notes: "Member resources section published."
+                notes: "Membership Benefits page completed."
             },
             {
                 id: 12,
-                title: "Supplier / Partner Section",
+                title: "Membership Categories",
                 category: "Completed",
                 status: "Completed",
-                desc: "Display travel suppliers, partners, and sponsors with company logo, name, short description, website link, agent contact info, and special offers.",
+                desc: "Different Journeys. One Professional Community. Whether you're established in the travel industry or preparing to begin, there may be a membership category appropriate for your professional status.",
                 subitems: [
-                    "Company logo, description, and website link",
-                    "Travel agent contact person and details",
-                    "Easy addition/removal capability for admins"
+                    "Hero → five category cards → eligibility and dues comparison → application CTA",
+                    "Categories: Travel Advisor, Novice, Student/Intern, Industry Partner, National Affiliate (NAM)",
+                    "Choosing Your Membership section",
+                    "CTA: SELECT YOUR MEMBERSHIP CATEGORY",
+                    "Confirm category names and rules against current applicable membership policy"
                 ],
-                notes: "Published and recognized."
+                notes: "Membership Categories page completed."
             },
             {
                 id: 13,
-                title: "News and Announcements",
+                title: "Join PTANA Metro ATL",
                 category: "Completed",
                 status: "Completed",
-                desc: "News/Blog section for chapter announcements, industry news, meeting recaps, member highlights, supplier updates, and educational opportunities with social sharing.",
+                desc: "Your Next Chapter Begins Here. You've learned about our community. You've discovered what we're building. Now we invite you to become part of it.",
                 subitems: [
-                    "Chapter announcements and industry news",
-                    "Meeting recaps and member highlights",
-                    "Social-sharing capabilities"
+                    "Short hero → four-step roadmap → actual membership form → payment/confirmation → support contact",
+                    "Four Steps: Choose your category, Complete your application, Review the terms, Begin participating",
+                    "Membership Application form fields: full name, email, telephone, city/state, agency/company, membership category, professional experience",
+                    "What Happens Next? section",
+                    "CTA: SUBMIT MY APPLICATION",
+                    "Connect to the approved membership platform"
                 ],
-                notes: "Active blog/news feed published."
+                notes: "Join page completed with application flow."
             },
             {
                 id: 14,
-                title: "Photo Gallery",
+                title: "New Member Orientation",
                 category: "Completed",
                 status: "Completed",
-                desc: "Organized gallery for photos from meetings, networking, conferences, FAM trips, supplier events, and community activities with optimized image sizes.",
+                desc: "Welcome. You Belong Here. Joining is your first step. Becoming involved is how you begin to experience the value of your professional community.",
                 subitems: [
-                    "Categorized event and FAM trip photos",
-                    "Easy to update for administrators",
-                    "Optimized images for fast loading speed"
+                    "Welcome hero → onboarding roadmap → orientation registration → member resource links → first-month checklist",
+                    "Your First 30 Days: Get Acquainted, Introduce Yourself, Make Connections, Explore Opportunities, Take Your Next Step",
+                    "A Simple First-Month Goal: Attend one activity, meet three professionals, identify one way to participate",
+                    "CTA: REGISTER FOR ORIENTATION"
                 ],
-                notes: "Gallery published."
+                notes: "Orientation page completed."
             },
             {
                 id: 15,
-                title: "Contact Us Page",
+                title: "Membership FAQ",
                 category: "Completed",
                 status: "Completed",
-                desc: "General contact info, contact form (name, email, phone, agency, subject, message), leadership contact details, social links, admin email delivery, and spam protection.",
+                desc: "Questions Are Welcome. What is PTANA Metro ATL? An independently governed professional travel chapter affiliated with PTANA, focused on local relationships, education, and opportunities.",
                 subitems: [
-                    "Contact form with essential fields",
-                    "Delivery to designated chapter email address",
-                    "Spam protection integration"
+                    "Accordion FAQ grouped by eligibility, dues, meetings, governance, renewal, and participation → contact CTA",
+                    "Questions: What is PTANA Metro ATL? Does National PTANA direct Metro ATL's activities? Can host-agency advisors join? Can new travel professionals join? How much are dues? Can I attend a meeting before joining? How do I volunteer? How do I renew?",
+                    "CTA: ASK THE MEMBERSHIP TEAM"
                 ],
-                notes: "Contact page published with spam filtering."
+                notes: "Membership FAQ page completed."
             },
             {
                 id: 16,
-                title: "Email Marketing Integration",
+                title: "Member Directory",
                 category: "Upcoming",
                 status: "Upcoming",
-                desc: "Email signup form connecting with email marketing platform, collecting first name, last name, email, agency, and member status with duplicate contact management.",
+                desc: "Meet the People Behind the Journey. The strength of our chapter is the people who make up our professional community. Use the directory to discover fellow members, explore professional specialties, and make meaningful connections.",
                 subitems: [
-                    "Signup form connected to email platform",
-                    "Collect name, email, agency, and member status",
-                    "Duplicate contact management"
+                    "Secure login → search/filter bar → member cards → member profiles",
+                    "Find a Fellow Professional: search by name, agency, location, specialty",
+                    "Member Profile: photo, name, agency, city, specialties, short introduction, approved contact method",
+                    "Privacy Matters: directory information only to authorized users",
+                    "CTA: SEARCH THE MEMBER DIRECTORY",
+                    "Obtain permission before displaying personal contact information"
                 ],
-                notes: "Not yet started / pending configuration."
+                notes: "PENDING — Member Directory not yet started."
             },
             {
                 id: 17,
-                title: "Social Media Integration",
+                title: "Member Resources",
                 category: "Completed",
                 status: "Completed",
-                desc: "Clearly visible links to active social media accounts with correct routing, easy updates, and article/event social sharing.",
+                desc: "Your Professional Resource Center. Welcome to your PTANA Metro ATL member resource hub—a place to find approved chapter materials, useful professional information, and opportunities to participate.",
                 subitems: [
-                    "Links to active chapter social platforms",
-                    "Easy update capability",
-                    "Shareable articles and events"
+                    "Secure member dashboard → six resource categories → searchable documents → resource suggestion form",
+                    "Categories: Chapter Documents, Meeting Materials, Business Tools, Education Library, Supplier Information, Volunteer Opportunities",
+                    "Can't Find What You Need? section",
+                    "CTA: EXPLORE MEMBER RESOURCES"
                 ],
-                notes: "Social links active and verified."
+                notes: "Member Resources page published."
             },
             {
                 id: 18,
-                title: "Mobile Responsiveness",
+                title: "What We Do",
                 category: "Completed",
                 status: "Completed",
-                desc: "Ensure flawless operation across desktop, laptops, tablets, and smartphones, specifically testing navigation, forms, registration, buttons, images, calendars, and text readability.",
+                desc: "We Turn Professional Connections Into Opportunities. PTANA Metro ATL brings travel professionals together around shared interests, business education, professional development, and industry relationships.",
                 subitems: [
-                    "Responsive layout across all devices",
-                    "Optimized navigation and forms on mobile",
-                    "Thorough mobile testing before launch"
+                    "Hero → three large program cards → chapter activity photographs → upcoming opportunities → CTA",
+                    "Three Core Program Areas: Education, Mentorship, Development",
+                    "Beyond the Programs: meetings, supplier interactions, volunteer service, special events",
+                    "CTA: DISCOVER OUR PROGRAMS"
                 ],
-                notes: "Tested and confirmed across major viewports."
+                notes: "What We Do page completed."
             },
             {
                 id: 19,
-                title: "Search Engine Optimization (SEO)",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Set up basic SEO including page titles, meta descriptions, headings, search-friendly URLs, image alt text, XML sitemap, indexing settings, and social sharing metadata.",
+                title: "Education",
+                category: "Completed",
+                status: "Completed",
+                desc: "Great Travel Advisors Never Stop Learning. The travel industry changes constantly. Client expectations evolve, technology advances, and new products and destinations enter the market.",
                 subitems: [
-                    "Page titles and meta descriptions",
-                    "Heading structure & clean URLs",
-                    "Image alt text & XML sitemap",
-                    "Search engine indexing setup"
+                    "Workshop hero → six topic cards → featured learning session → education calendar → speaker interest form",
+                    "Topics: Business Operations, Sales & Marketing, Finance & Profitability, Technology & AI, Destinations & Suppliers, Customer Experience",
+                    "Practical Knowledge for Real Businesses",
+                    "Upcoming Education section",
+                    "CTA: VIEW UPCOMING EDUCATION"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Education page completed."
             },
             {
                 id: 20,
-                title: "Website Performance",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Optimize loading speed through image optimization, caching, removal of unnecessary plugins/scripts, database cleanup, and proper performance configuration.",
+                title: "Mentorship",
+                category: "Completed",
+                status: "Completed",
+                desc: "Experience Shared Becomes Opportunity. Every experienced travel professional once had questions. Every new professional has something to learn—and often a fresh perspective to share.",
                 subitems: [
-                    "Image optimization and caching",
-                    "Plugin and script audit",
-                    "Database cleanup and speed tuning"
+                    "Mentor/mentee hero → two participation paths → program expectations → interest forms",
+                    "I Want a Mentor: CTA: REQUEST MENTORSHIP INFORMATION",
+                    "I Want to Mentor: CTA: VOLUNTEER AS A MENTOR",
+                    "A Relationship Built on Mutual Respect",
+                    "CTA: EXPLORE THE MENTORSHIP PROGRAM",
+                    "Mark program as developing until formally launched"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Mentorship page completed; program noted as developing."
             },
             {
                 id: 21,
-                title: "Website Security",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Implement standard WordPress security best practices including SSL/HTTPS, security configuration, spam protection, secure forms, admin permissions, login attack protection, and updates.",
+                title: "Professional Development",
+                category: "Completed",
+                status: "Completed",
+                desc: "Build the Professional Behind the Business. Travel expertise is important, but business success also depends on communication, leadership, planning, adaptability, and sound professional judgment.",
                 subitems: [
-                    "SSL/HTTPS throughout website",
-                    "WordPress security hardening & firewall",
-                    "Admin permissions & login protection",
-                    "Review paid security services before purchase"
+                    "Hero → six skill cards → development pathway → upcoming workshops → CTA",
+                    "Skills: Leadership, Communication, Business Management, Strategic Thinking, Technology, Professional Confidence",
+                    "Your Growth Is an Ongoing Journey",
+                    "CTA: EXPLORE DEVELOPMENT OPPORTUNITIES"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Professional Development page completed."
             },
             {
                 id: 22,
-                title: "Backups",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Configure automatic backups of WordPress database, website files, uploaded media, themes, and configuration with clear storage location and restoration guide.",
+                title: "Chapter Meetings",
+                category: "Completed",
+                status: "Completed",
+                desc: "Come for the Meeting. Leave With a Connection. Our chapter meetings are opportunities to meet fellow professionals, hear useful information, share ideas, and contribute to the development of PTANA Metro ATL.",
                 subitems: [
-                    "Automatic backup schedule configuration",
-                    "Include database, files, and media",
-                    "Document storage location and restoration process"
+                    "Networking hero → next-meeting feature → calendar → meeting expectations → FAQ",
+                    "What to Expect: networking, chapter news, educational topics, Q&A, event info",
+                    "Your Next Meeting: UPCOMING CHAPTER MEETING - date, time, location, agenda, registration",
+                    "First Time Attending? section",
+                    "CTA: REGISTER FOR THE NEXT MEETING / VIEW MEETING CALENDAR",
+                    "Publish only confirmed schedules"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Chapter Meetings page completed; calendar integration pending."
             },
             {
                 id: 23,
-                title: "Analytics",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Install website analytics to monitor visitors, top pages, traffic sources, event/membership activity, and form conversions using Google Analytics and Google Search Console.",
+                title: "Events",
+                category: "Completed",
+                status: "Completed",
+                desc: "Where Professional Relationships Become Experiences. The travel industry is built around experiences. PTANA Metro ATL creates opportunities for professional experiences that connect people, knowledge, and ideas.",
                 subitems: [
-                    "Google Analytics & Google Search Console setup",
-                    "Monitor visitors, traffic sources, and conversions",
-                    "Track event and membership page activity"
+                    "Event hero → featured event → event category cards → event calendar → photo gallery → registration",
+                    "Explore Our Events: Networking, Education, Supplier Experiences, Special Events",
+                    "Find Your Next Experience: event name, date, time, location, description, registration",
+                    "CTA: VIEW UPCOMING EVENTS"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Events page completed."
             },
             {
                 id: 24,
-                title: "Accessibility",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Follow web accessibility best practices including image alt text, readable font sizes, good color contrast, keyboard-friendly navigation, proper headings, and labeled forms.",
+                title: "Travel Stories Expo",
+                category: "Completed",
+                status: "Completed",
+                desc: "Every Destination Has a Story. Let's Tell It. September 23, 2027 | Atlanta, Georgia. Before someone books a journey, something captures their imagination.",
                 subitems: [
-                    "Alt text for all images",
-                    "Contrast and font size check",
-                    "Keyboard-friendly navigation and proper headings"
+                    "Cinematic hero → Expo story → three audience cards → planned experience → event information → FAQ → registration",
+                    "Three audiences: Travel Advisors, Exhibitors, Sponsors",
+                    "Event Details: Delta Flight Museum, September 23, 2027, Atlanta, Georgia, Travel advisors and industry partners, Theme: Travel, film, and storytelling",
+                    "CTA: BE PART OF TRAVEL STORIES EXPO",
+                    "Do not publish a venue as confirmed until contracted"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Travel Stories Expo main page completed; venue listed as planned."
             },
             {
                 id: 25,
-                title: "Privacy and Legal Pages",
+                title: "Expo for Travel Advisors",
                 category: "Upcoming",
                 status: "Upcoming",
-                desc: "Create and configure Privacy Policy, Terms/Website Terms, and cookie information/consent banner with approved legal language.",
+                desc: "Your Clients Are Looking for Their Next Story. Come Discover It. Your clients look to you for guidance, knowledge, and travel experiences worth remembering.",
                 subitems: [
-                    "Privacy Policy page",
-                    "Website Terms of Use",
-                    "Cookie consent notice"
+                    "Advisor hero → five benefits → event format → supplier list when confirmed → schedule → registration",
+                    "Why Attend? Discover destinations, meet industry representatives, ask questions, explore knowledge, develop relationships",
+                    "Make Every Conversation Count",
+                    "CTA: REGISTER AS A TRAVEL ADVISOR"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "ONGOING — Expo advisor page not yet finalized."
             },
             {
                 id: 26,
-                title: "WordPress Administration",
+                title: "Expo Exhibitors",
                 category: "Upcoming",
                 status: "Upcoming",
-                desc: "Ensure chapter administrators can manage homepage announcements, events, leadership, photos, news, suppliers, membership, links, and basic pages without coding.",
+                desc: "Give Travel Advisors a Story Worth Sharing. Travel advisors have many destinations and products to choose from. What makes yours memorable?",
                 subitems: [
-                    "No-code content update capability for admins",
-                    "Role permissions setup",
-                    "Easy content management workflows"
+                    "Exhibitor hero → value cards → planned rotation/trade-show explanation → package details → inquiry form",
+                    "Why Participate? Introduce, Educate, Connect, Follow Up",
+                    "Tell the Story Behind Your Service",
+                    "Exhibitor Participation: packages, registration, deadlines, payment info",
+                    "CTA: REQUEST EXHIBITOR INFORMATION"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Upcoming — Expo Exhibitors page not yet started."
             },
             {
                 id: 27,
-                title: "Administrator Training",
+                title: "Expo Sponsors",
                 category: "Upcoming",
                 status: "Upcoming",
-                desc: "Provide a live training session and written/recorded instructions covering WordPress login, page editing, event creation, leadership updates, photos, news, and backups.",
+                desc: "Become Part of the Story. Meaningful events are built through purposeful partnerships. Travel Stories Expo offers organizations an opportunity to support professional connections, industry learning, and a distinctive travel storytelling experience in Atlanta.",
                 subitems: [
-                    "Live training session for chapter admins",
-                    "Written instructions / recorded training video",
-                    "Guide for routine updates and backups"
+                    "Premium hero → sponsor proposition → four benefits → approved sponsorship levels → inquiry form",
+                    "Why Partner With Us? Professional Engagement, Community Connection, Storytelling, Partnership Opportunities",
+                    "Let's Build Something Meaningful Together",
+                    "Sponsorship levels, recognition, deliverables, terms in official prospectus",
+                    "CTA: REQUEST THE SPONSOR PROSPECTUS",
+                    "Do not imply confirmed sponsors or guaranteed audience reach"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Upcoming — Expo Sponsors page not yet started."
             },
             {
                 id: 28,
-                title: "Pre-Launch Testing",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Test all pages, navigation, links, forms, event registration, email notifications, payment processing, mobile responsiveness, browsers, social links, downloads, SSL, analytics, and backups.",
+                title: "Resources",
+                category: "Completed",
+                status: "Completed",
+                desc: "Knowledge Creates Opportunity. Running a successful travel business requires curiosity, learning, sound judgment, and access to reliable information.",
                 subitems: [
-                    "Comprehensive link and form testing",
-                    "Mobile & browser compatibility check",
-                    "Payment and notification verification"
+                    "Search bar → six category cards → featured resources → submission form",
+                    "Categories: Business Resources, Industry Information, Education & Training, Supplier Information, Chapter Information, Frequently Asked Questions",
+                    "Have a Resource to Recommend?",
+                    "CTA: EXPLORE THE RESOURCE LIBRARY",
+                    "Separate public and members-only materials"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Resources page completed."
             },
             {
                 id: 29,
-                title: "Developer Deliverables",
-                category: "Upcoming",
-                status: "Upcoming",
-                desc: "Deliver fully functional WordPress site, completed pages, responsive design, working forms, events calendar, SEO/analytics config, documentation of plugins/licenses, and complete ownership transfer.",
+                title: "Our Stories / Blog",
+                category: "Completed",
+                status: "Completed",
+                desc: "Every Professional Journey Has Lessons Worth Sharing. The first client who changed your perspective. The business challenge that taught you something important. The destination that surprised you.",
                 subitems: [
-                    "Fully functional WordPress website handover",
-                    "Documentation of plugins, licenses, and renewal dates",
-                    "Confirmation of PTANA ownership of domain, content, and accounts"
+                    "Editorial hero → featured story → blog categories → article grid → story submission → newsletter signup",
+                    "Categories: Member Stories, Business & Education, Destination Stories, Supplier Perspectives, Chapter News, Expo Stories",
+                    "Your Story Could Be Next",
+                    "CTA: SUBMIT A STORY IDEA"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Stories/Blog page completed."
             },
             {
                 id: 30,
-                title: "Project Management and Approval",
+                title: "Contact",
+                category: "Completed",
+                status: "Completed",
+                desc: "Every Connection Starts With Hello. Have a question about membership, chapter activities, partnerships, volunteering, or Travel Stories Expo?",
+                subitems: [
+                    "Contact hero → inquiry cards → form and contact information → social links → privacy notice",
+                    "How Can We Help? Membership Questions, Meetings & Events, Industry Partnerships, Travel Stories Expo",
+                    "Form fields: Full Name, Email Address, Agency or Organization, Subject, Message",
+                    "Contact: (470) 205-4799, Info@ptanametroatl.org",
+                    "CTA: SEND YOUR MESSAGE",
+                    "Live form must be connected to an approved inquiry inbox or CRM"
+                ],
+                notes: "Contact page completed; form connection pending."
+            },
+            {
+                id: 31,
+                title: "My Account",
                 category: "Upcoming",
                 status: "Upcoming",
-                desc: "Initial project review, recommended changes, timeline, cost estimates for extra work, required premium plugins, and items needed from PTANA Metro ATL categorized by status.",
+                desc: "Welcome Back. Your PTANA Story Continues Here. Welcome to your PTANA Metro ATL member hub. Manage your information, review your activities, discover upcoming opportunities, and stay connected.",
                 subitems: [
-                    "Review of current website and recommendations",
-                    "Timeline and budget review",
-                    "Clear categorization of pending assets and approvals"
+                    "Secure login → personalized dashboard → six action cards → upcoming activities → account support",
+                    "Dashboard options: My Profile, My Membership, My Registrations, Member Directory, Member Resources, Account Settings",
+                    "Your Next Opportunity",
+                    "CTA: VIEW CHAPTER ACTIVITIES",
+                    "Requires a functioning membership database and appropriate access controls"
                 ],
-                notes: "Upcoming Task — Not Yet Started."
+                notes: "Upcoming — My Account page not yet started; depends on membership database."
             }
         ];
 
@@ -654,8 +713,19 @@
             if (savedTasks) {
                 try {
                     tasks = JSON.parse(savedTasks);
+                    // Ensure new tasks from initialTasks are not lost if saved data is older
+                    if (tasks.length !== initialTasks.length) {
+                        // Simple migration: keep existing statuses but add missing pages
+                        const savedMap = new Map(tasks.map(t => [t.id, t]));
+                        tasks = initialTasks.map(init => {
+                            if (savedMap.has(init.id)) {
+                                return { ...init, ...savedMap.get(init.id) };
+                            }
+                            return init;
+                        });
+                    }
                 } catch(e) {
-                    tasks = initialTasks;
+                    tasks = JSON.parse(JSON.stringify(initialTasks));
                 }
             } else {
                 tasks = JSON.parse(JSON.stringify(initialTasks));
@@ -692,14 +762,13 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ tasks, notes: document.getElementById('project-notes').value }, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", "PTANA_Website_Completion_Progress.json");
+            downloadAnchor.setAttribute("download", "PTANA_Website_Content_Progress.json");
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
             showToast('Project data exported successfully!');
         }
 
-        // Update Summary Stats
         function updateStats() {
             const total = tasks.length;
             const completed = tasks.filter(t => t.status === 'Completed').length;
@@ -716,7 +785,6 @@
             document.getElementById('progress-bar').style.width = percent + '%';
         }
 
-        // Filter and Search Handler
         function setFilter(filter) {
             currentFilter = filter;
             document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -734,7 +802,6 @@
             renderTasks();
         }
 
-        // Toggle Task Status (Completed <-> Upcoming / Needs Revision)
         function toggleTaskStatus(id, event) {
             if(event) event.stopPropagation();
             const task = tasks.find(t => t.id === id);
@@ -749,11 +816,10 @@
                 if(activeModalTaskId === id) {
                     openModal(id);
                 }
-                showToast(`Task #${id} status updated to ${task.status}`);
+                showToast(`Page #${id} status updated to ${task.status}`);
             }
         }
 
-        // Render Task Cards
         function renderTasks() {
             const container = document.getElementById('tasks-container');
             container.innerHTML = '';
@@ -773,7 +839,7 @@
                 container.innerHTML = `
                     <div class="col-span-full bg-white p-12 rounded-2xl text-center border border-slate-200 text-slate-400">
                         <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
-                        <p class="text-sm font-medium">No matching tasks found.</p>
+                        <p class="text-sm font-medium">No matching pages found.</p>
                     </div>
                 `;
                 return;
@@ -818,7 +884,7 @@
                         <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">${task.desc}</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                        <span><i class="fa-solid fa-list-check mr-1"></i> ${task.subitems.length} sub-items</span>
+                        <span><i class="fa-solid fa-list-check mr-1"></i> ${task.subitems.length} layout notes</span>
                         <span class="text-navy font-medium group-hover:underline">View details &rarr;</span>
                     </div>
                 `;
@@ -828,7 +894,6 @@
             updateStats();
         }
 
-        // Modal Functions
         function openModal(id) {
             activeModalTaskId = id;
             const task = tasks.find(t => t.id === id);
@@ -839,7 +904,6 @@
             document.getElementById('modal-task-desc').textContent = task.desc;
             document.getElementById('modal-task-notes').value = task.notes || '';
 
-            // Status badge
             const statusBadge = document.getElementById('modal-task-status-badge');
             if(task.status === 'Completed') {
                 statusBadge.className = 'px-3 py-1 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1.5';
@@ -852,17 +916,15 @@
                 statusBadge.innerHTML = '<i class="fa-solid fa-hourglass-start"></i> Upcoming / Pending';
             }
 
-            // Subitems list
             const subitemsList = document.getElementById('modal-task-subitems');
             subitemsList.innerHTML = '';
-            task.subitems.forEach((sub, idx) => {
+            task.subitems.forEach((sub) => {
                 const li = document.createElement('li');
                 li.className = "flex items-start space-x-2 text-xs sm:text-sm bg-slate-50 p-2.5 rounded-xl border border-slate-200";
                 li.innerHTML = `<i class="fa-solid fa-circle-check text-navy mt-0.5 text-xs"></i><span>${sub}</span>`;
                 subitemsList.appendChild(li);
             });
 
-            // Modal Toggle Button
             const toggleBtn = document.getElementById('modal-toggle-btn');
             if(task.status === 'Completed') {
                 toggleBtn.className = "px-4 py-2 rounded-xl text-xs font-semibold bg-amber hover:bg-amber-dark text-white transition flex items-center gap-2";
@@ -898,7 +960,6 @@
             }
         }
 
-        // Toast Notification Helper
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-message').textContent = msg;
@@ -910,7 +971,6 @@
             }, 3000);
         }
 
-        // Initialize on Load
         window.onload = function() {
             loadData();
             renderTasks();
